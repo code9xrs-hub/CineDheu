@@ -80,10 +80,10 @@ A lightweight, native Android OTT streaming and offline media app crafted with a
 ## Comparison & Benchmark
 
 <p align="center">
-  <img src="public/assets/benchmark-chart.svg" alt="CineDheu v1.0.5 vs MovieLinkBD vs MovieBox Comparison & Benchmark" width="100%" />
+  <img src="public/assets/benchmark-chart.svg" alt="CineDheu v1.0.6 vs MovieLinkBD vs MovieBox Comparison & Benchmark" width="100%" />
 </p>
 
-| Feature | CineDheu v1.0.5 | MovieLinkBD | MovieBox |
+| Feature | CineDheu v1.0.6 | MovieLinkBD | MovieBox |
 | :--- | :--- | :--- | :--- |
 | **Mobile + Android TV & Fire TV Remote** | Yes (Adaptive Rail + D-Pad Zoom) | No | Partial |
 | **Watch by OTT, Views & Verdict** | Yes (OTT Rail + Views + Community Verdict) | Partial | No |
