@@ -28,20 +28,19 @@ A lightweight, native Android OTT streaming and offline media app crafted with a
 | :--- | :--- |
 | **App Name** | CineDheu |
 | **Platform** | Android 8.0+ (Mobile, Android TV, Google TV & Fire TV) |
-| **Latest Version** | `v1.0.5` (`versionCode 6`) |
-| **Download Format** | Signed Release APK (`app-release.apk`, ~4.59 MB) |
+| **Latest Version** | `v1.0.6` (`versionCode 7`) |
+| **Download Format** | Signed Release APK (`app-release.apk`, ~4.60 MB) |
 | **Account / Login** | Not required (100% private, zero account tracking) |
 | **AI Assistant** | Built-in **Dheu AI** (Gemma 4) with natural general-purpose chat, typing animations & 19-category app guide |
 | **Updates** | Built-in OTA updater via GitHub Releases (Stable & Beta channels) |
 
 ---
 
-## What's New in v1.0.5
-- **Dheu AI Screenshot Search** (Gemma 4 Vision)
-- **Pulsing Dheu AI mascot** & redesigned suggestion cards
-- **Live circular download progress** & episode status icons
-- **Redesigned Settings**, Data Saver Mode & Telegram link
-- **Adaptive streaming** & auto network recovery
+## What's New in v1.0.6
+- **Android TV Hero Slider Fix:** Pauses auto-slide on D-pad focus, resumes after 2.5s, and smooths LEFT/RIGHT poster navigation
+- **Zero-Recomposition TV Focus:** Hardware-layer focus scaling for lag-free D-pad movement
+- **Faster Poster & Card Loading:** Shared Coil cache keys and zero-allocation card shapes
+- **Snappier Screen Transitions:** Crisp `180ms` navigation animations on Mobile & Android TV
 
 ---
 
