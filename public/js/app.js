@@ -2,7 +2,11 @@ const GITHUB_OWNER = "code9xrs-hub";
 const GITHUB_REPO = "CineDheu";
 const REPO_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
 const LATEST_RELEASE_API = `${REPO_API}/releases/latest`;
+const SHIELDS_STARS_API = `https://img.shields.io/github/stars/${GITHUB_OWNER}/${GITHUB_REPO}.json`;
 const FALLBACK_DOWNLOAD_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/app-release.apk`;
+const FALLBACK_SHA256 = "5aaa71c1755c08bdacdb3e26e5c0cba61062cb2ddfbd7dbed68b6cf3df4e7956";
+const RELEASE_CACHE_KEY = "cinedheu_release_cache_v1";
+const STARS_CACHE_KEY = "cinedheu_stars_cache_v1";
 
 function formatBytes(bytes) {
   if (!bytes || bytes <= 0) return "~4.59 MB";
@@ -28,8 +32,63 @@ function setDownloadHref(url) {
   });
 }
 
-async function loadLatestRelease() {
+function applyReleaseData(data) {
+  if (!data) return;
+  const tag = data.tag || "v1.0.6";
+  const formattedSize = data.formattedSize || "~4.60 MB";
+  setDownloadHref(data.downloadUrl || FALLBACK_DOWNLOAD_URL);
+
+  window.__cinedheuLatestTag = tag;
+  window.__cinedheuLatestSize = formattedSize;
+
+  if (typeof window.__cinedheuReapplyLanguage === "function") {
+    window.__cinedheuReapplyLanguage();
+  } else {
+    const versionPill = document.getElementById("hero-version-pill");
+    if (versionPill) versionPill.textContent = `Latest ${tag} • Android 8.0+`;
+  }
+
+  const metaVersion = document.getElementById("meta-version");
+  if (metaVersion) metaVersion.textContent = tag;
+
+  const metaSize = document.getElementById("meta-size");
+  if (metaSize) metaSize.textContent = formattedSize;
+
+  const matrixSummary = document.getElementById("matrix-apk-summary");
+  if (matrixSummary) matrixSummary.textContent = `${tag} — ${formattedSize}`;
+  const matrixCdVer = document.getElementById("matrix-cd-version");
+  if (matrixCdVer) matrixCdVer.textContent = `${tag} — ${formattedSize}`;
+
+  const releaseTitle = document.getElementById("release-title");
+  if (releaseTitle) releaseTitle.textContent = data.name || `CineDheu ${tag}`;
+
+  const releaseDate = document.getElementById("release-date");
+  if (releaseDate && data.dateText) releaseDate.textContent = data.dateText;
+
+  const notesList = document.getElementById("release-notes");
+  if (notesList && Array.isArray(data.noteLines) && data.noteLines.length > 0) {
+    notesList.innerHTML = "";
+    data.noteLines.slice(0, 6).forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      notesList.appendChild(li);
+    });
+  }
+
   const shaEl = document.getElementById("release-sha");
+  if (shaEl) {
+    shaEl.textContent = data.sha256 || (tag === "v1.0.6" ? FALLBACK_SHA256 : "See app-release.apk.sha256 on GitHub Releases");
+  }
+}
+
+async function loadLatestRelease() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(RELEASE_CACHE_KEY) || "null");
+    if (cached) applyReleaseData(cached);
+  } catch (_) {
+    // Ignore storage read errors
+  }
+
   try {
     const res = await fetch(LATEST_RELEASE_API, {
       headers: { Accept: "application/vnd.github+json" },
@@ -44,38 +103,7 @@ async function loadLatestRelease() {
       assets.find((a) => a.name === "app-release.apk") ||
       assets.find((a) => a.name && a.name.endsWith(".apk"));
 
-    setDownloadHref(apkAsset?.browser_download_url || FALLBACK_DOWNLOAD_URL);
-
-    window.__cinedheuLatestTag = tag;
-    const formattedSize = apkAsset?.size ? formatBytes(apkAsset.size) : null;
-    if (formattedSize) {
-      window.__cinedheuLatestSize = formattedSize;
-    }
-
-    if (typeof window.__cinedheuReapplyLanguage === "function") {
-      window.__cinedheuReapplyLanguage();
-    } else {
-      const versionPill = document.getElementById("hero-version-pill");
-      if (versionPill) versionPill.textContent = `Latest ${tag} • Android 8.0+`;
-    }
-
-    const metaVersion = document.getElementById("meta-version");
-    if (metaVersion) metaVersion.textContent = tag;
-
-    const metaSize = document.getElementById("meta-size");
-    if (metaSize && formattedSize) metaSize.textContent = formattedSize;
-
-    const matrixSummary = document.getElementById("matrix-apk-summary");
-    if (matrixSummary) matrixSummary.textContent = `${tag} — ${formattedSize || "~4.59 MB"}`;
-    const matrixCdVer = document.getElementById("matrix-cd-version");
-    if (matrixCdVer) matrixCdVer.textContent = `${tag} — ${formattedSize || "~4.59 MB"}`;
-
-    const releaseTitle = document.getElementById("release-title");
-    if (releaseTitle) releaseTitle.textContent = release.name || `CineDheu ${tag}`;
-
-    const releaseDate = document.getElementById("release-date");
-    if (releaseDate) releaseDate.textContent = formatDate(release.published_at);
-
+    const formattedSize = apkAsset?.size ? formatBytes(apkAsset.size) : "~4.60 MB";
     let noteLines = [];
     if (release.body) {
       noteLines = release.body
@@ -101,48 +129,86 @@ async function loadLatestRelease() {
       }
     }
 
-    const notesList = document.getElementById("release-notes");
-    if (notesList && noteLines.length > 0) {
-      notesList.innerHTML = "";
-      noteLines.slice(0, 6).forEach((line) => {
-        const li = document.createElement("li");
-        li.textContent = line;
-        notesList.appendChild(li);
-      });
-    }
+    const digest = apkAsset?.digest?.replace(/^sha256:/i, "") || (tag === "v1.0.6" ? FALLBACK_SHA256 : "");
+    const payload = {
+      tag,
+      name: release.name || `CineDheu ${tag}`,
+      dateText: formatDate(release.published_at),
+      formattedSize,
+      downloadUrl: apkAsset?.browser_download_url || FALLBACK_DOWNLOAD_URL,
+      noteLines,
+      sha256: digest,
+    };
 
-    const digest = apkAsset?.digest?.replace(/^sha256:/i, "");
-    if (shaEl) {
-      shaEl.textContent = digest || "See app-release.apk.sha256 on GitHub Releases";
+    applyReleaseData(payload);
+    try {
+      localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify(payload));
+    } catch (_) {
+      // Ignore storage write errors
     }
   } catch (_) {
     setDownloadHref(FALLBACK_DOWNLOAD_URL);
-    if (shaEl) {
-      shaEl.textContent = "See app-release.apk.sha256 on GitHub Releases";
+    const shaEl = document.getElementById("release-sha");
+    if (shaEl && (!shaEl.textContent || shaEl.textContent.includes("Fetching"))) {
+      shaEl.textContent = FALLBACK_SHA256;
     }
   }
+}
+
+function formatStarDisplay(count) {
+  if (typeof count !== "number" || Number.isNaN(count)) return "★ GitHub";
+  return count >= 1000
+    ? `★ ${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`
+    : `★ ${count.toLocaleString()}`;
 }
 
 async function loadRepoStats() {
   const starsEl = document.getElementById("meta-stars");
   if (!starsEl) return;
+
+  try {
+    const cachedStars = localStorage.getItem(STARS_CACHE_KEY);
+    if (cachedStars) starsEl.textContent = cachedStars;
+  } catch (_) {
+    // Ignore storage read errors
+  }
+
   try {
     const res = await fetch(REPO_API, {
       headers: { Accept: "application/vnd.github+json" },
       cache: "no-store",
     });
-    if (!res.ok) {
-      starsEl.textContent = "★ GitHub";
-      return;
-    }
-    const repo = await res.json();
-    if (typeof repo.stargazers_count === "number") {
-      const c = repo.stargazers_count;
-      starsEl.textContent = c >= 1000 ? `★ ${(c / 1000).toFixed(1).replace(/\.0$/, "")}k` : `★ ${c.toLocaleString()}`;
-    } else {
-      starsEl.textContent = "★ GitHub";
+    if (res.ok) {
+      const repo = await res.json();
+      if (typeof repo.stargazers_count === "number") {
+        const display = formatStarDisplay(repo.stargazers_count);
+        starsEl.textContent = display;
+        try { localStorage.setItem(STARS_CACHE_KEY, display); } catch (_) {}
+        return;
+      }
     }
   } catch (_) {
+    // Fall through to shields.io
+  }
+
+  try {
+    const shieldRes = await fetch(SHIELDS_STARS_API, { cache: "no-store" });
+    if (shieldRes.ok) {
+      const shield = await shieldRes.json();
+      const rawVal = String(shield.value || shield.message || "").trim();
+      if (rawVal) {
+        const num = Number(rawVal.replace(/,/g, ""));
+        const display = Number.isFinite(num) ? formatStarDisplay(num) : `★ ${rawVal}`;
+        starsEl.textContent = display;
+        try { localStorage.setItem(STARS_CACHE_KEY, display); } catch (_) {}
+        return;
+      }
+    }
+  } catch (_) {
+    // Keep cached or fallback
+  }
+
+  if (!starsEl.textContent || starsEl.textContent === "★ —") {
     starsEl.textContent = "★ GitHub";
   }
 }
