@@ -1,729 +1,763 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CineDheu — Stream Movies, Series &amp; Anime on Android</title>
-  <meta name="description"
-    content="Download CineDheu for Android. A lightweight, privacy-first OTT streaming and offline download app with ExoPlayer, Picture-in-Picture, and verified GitHub OTA updates." />
-  <meta name="theme-color" content="#08090D" />
-  <meta name="robots" content="index, follow" />
-  <meta name="keywords"
-    content="CineDheu, Android OTT, movie streaming app, series, anime, offline downloads, ExoPlayer, APK download" />
-  <meta name="author" content="CineDheu" />
-
-  <!-- Favicon & App Icons -->
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/cinedheu-logo.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="assets/cinedheu-logo.png" />
-
-  <!-- Open Graph / Social SEO -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="CineDheu" />
-  <meta property="og:title" content="CineDheu — Stream Movies, Series &amp; Anime on Android" />
-  <meta property="og:description"
-    content="Download CineDheu for Android. A lightweight, privacy-first OTT streaming and offline download app with ExoPlayer, Picture-in-Picture, and verified GitHub OTA updates." />
-  <meta property="og:image"
-    content="https://raw.githubusercontent.com/code9xrs-hub/CineDheu/main/public/assets/cinedheu-logo.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta property="og:image:alt" content="CineDheu App Logo" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="CineDheu — Stream Movies, Series &amp; Anime on Android" />
-  <meta name="twitter:description"
-    content="Download CineDheu for Android. Stream movies, series, and anime with ExoPlayer, offline downloads, and verified OTA updates." />
-  <meta name="twitter:image"
-    content="https://raw.githubusercontent.com/code9xrs-hub/CineDheu/main/public/assets/cinedheu-logo.png" />
-  <meta name="twitter:image:alt" content="CineDheu App Logo" />
+  <title>CineDheu — Cinema in Your Pocket. Zero Accounts.</title>
+  <meta
+    name="description"
+    content="Download the official CineDheu Android & Android TV APK (v1.0.6). Theatre-grade Media3 ExoPlayer, Dheu AI Vision & Voice Assistant, zero ads, and verified SHA-256 OTA updates."
+  />
+  <meta name="theme-color" content="#060609" />
+  <link rel="icon" type="image/svg+xml" href="assets/cinedheu-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261128a" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css?v=20261204a" />
 </head>
-
 <body>
-  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-glow--side" aria-hidden="true"></div>
+  <div class="page-shell">
+    <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--side" aria-hidden="true"></div>
+    <div class="ambient-grid" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="container topbar__inner">
-      <a href="#" class="brand" aria-label="CineDheu Home">
-        <span class="brand__crest" aria-hidden="true"><img src="assets/cinedheu-logo.svg" alt="" width="40" height="40"
-            class="brand__logo" /></span>
-        <span class="brand__text">
-          <span class="brand__name">CineDheu</span>
-          <span class="brand__tag" data-i18n="brand_tag">Android OTT</span>
-        </span>
-      </a>
-
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#features" data-i18n="nav_features">Features</a>
-        <a href="#release" data-i18n="nav_release">Release Info</a>
-        <a href="#install" data-i18n="nav_install">Install Guide</a>
-        <a href="#donate" data-i18n="nav_support">Support</a>
-      </nav>
-
-      <div class="topbar__actions">
-        <select id="lang-select" class="lang-select" aria-label="Select language">
-          <option value="en">EN</option>
-          <option value="bn">বাংলা</option>
-          <option value="hi">हिन्दी</option>
-          <option value="ar">العربية</option>
-          <option value="es">ES</option>
-          <option value="fr">FR</option>
-          <option value="de">DE</option>
-          <option value="pt">PT</option>
-          <option value="id">ID</option>
-          <option value="tr">TR</option>
-        </select>
-        <a id="nav-star-btn" class="btn btn--glass btn--sm topbar__star"
-          href="https://github.com/code9xrs-hub/CineDheu/stargazers" target="_blank" rel="noopener noreferrer"
-          aria-label="Star CineDheu on GitHub">
-          <svg class="topbar__star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.21-1.6-1.21-1.6-.99-.67.07-.66.07-.66 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.38 0-1.19.42-2.16 1.12-2.92-.11-.28-.49-1.39.11-2.89 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.5 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.73 1.12 2.92 0 4.18-2.55 5.1-4.98 5.37.39.34.75 1 .75 2.02v3c0 .29.18.63.74.53A11 11 0 0 0 12 1.27z" />
-          </svg>
-          <span class="topbar__star-label">Star</span>
-          <span id="meta-stars" class="topbar__star-count">★ —</span>
+    <!-- Sticky Glass Navbar -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="#" class="brand" aria-label="CineDheu Home">
+          <span class="brand__crest" aria-hidden="true">
+            <img src="assets/cinedheu-logo.svg" alt="" width="38" height="38" class="brand__logo" />
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">CineDheu</span>
+            <span class="brand__tag" data-i18n="brand_tag">Android OTT</span>
+          </span>
         </a>
-        <a id="nav-download-btn" class="btn btn--primary btn--sm"
-          href="https://github.com/code9xrs-hub/CineDheu/releases/latest/download/app-release.apk"
-          data-i18n="nav_download">
-          Download APK
-        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#comparison">Compare</a>
+          <a href="#release" data-i18n="nav_release">Release Info</a>
+          <a href="#install" data-i18n="nav_install">Install Guide</a>
+          <a href="#donate" data-i18n="nav_support">Support</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <select id="lang-select" class="lang-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="bn">বাংলা</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ar">العربية</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+            <option value="pt">PT</option>
+            <option value="id">ID</option>
+            <option value="tr">TR</option>
+          </select>
+
+          <a
+            id="nav-star-btn"
+            class="topbar__star"
+            href="https://github.com/code9xrs-hub/CineDheu/stargazers"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star CineDheu on GitHub"
+          >
+            <svg class="topbar__star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.21-1.6-1.21-1.6-.99-.67.07-.66.07-.66 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.38 0-1.19.42-2.16 1.12-2.92-.11-.28-.49-1.39.11-2.89 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.5 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.73 1.12 2.92 0 4.18-2.55 5.1-4.98 5.37.39.34.75 1 .75 2.02v3c0 .29.18.63.74.53A11 11 0 0 0 12 1.27z" />
+            </svg>
+            <span id="meta-stars" class="topbar__star-count">★ GitHub</span>
+          </a>
+
+          <a
+            id="nav-download-btn"
+            class="btn btn--primary btn--sm"
+            href="https://github.com/code9xrs-hub/CineDheu/releases/latest/download/app-release.apk"
+            data-i18n="nav_download"
+          >
+            Download APK
+          </a>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="pill">
-            <span class="pill__dot"></span>
-            <span id="hero-version-pill" data-i18n="hero_pill">Latest v1.0.6 • Android 8.0+</span>
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <div class="pill hero-anim">
+              <span class="pill__dot"></span>
+              <span id="hero-version-pill" data-i18n="hero_pill">Latest v1.0.6 • Android 8.0+</span>
+            </div>
+
+            <h1 class="hero-anim">
+              <span data-i18n="hero_title_1">Cinema in Your Pocket.</span><br />
+              <span class="text-accent" data-i18n="hero_title_2">Zero Accounts.</span>
+            </h1>
+
+            <p class="hero__subtitle hero-anim" data-i18n="hero_subtitle">
+              Native Kotlin &amp; Jetpack Compose OTT client for Mobile and Android TV. Adaptive Media3
+              ExoPlayer streaming, Gemma 4 Dheu AI visual &amp; voice search, zero ads, and SHA-256 verified OTA updates.
+            </p>
+
+            <div class="hero__cta hero-anim">
+              <a
+                id="hero-download-btn"
+                class="btn btn--primary btn--lg"
+                href="https://github.com/code9xrs-hub/CineDheu/releases/latest/download/app-release.apk"
+              >
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span data-i18n="hero_cta">Download CineDheu APK</span>
+              </a>
+
+              <a id="hero-donate-btn" class="btn btn--glass btn--lg" href="#donate">
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-6.7-4.35-9.2-8.2C.9 9.85 2.4 5.5 6.4 4.8c2.2-.38 4.2.62 5.6 2.2 1.4-1.58 3.4-2.58 5.6-2.2 4 .7 5.5 5.05 3.6 8-2.5 3.85-9.2 8.2-9.2 8.2z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span data-i18n="hero_donate">Support Us</span>
+              </a>
+            </div>
+
+            <div class="hero__meta hero-anim">
+              <div class="meta-chip glass-card">
+                <span class="meta-chip__label" data-i18n="meta_version_label">Version</span>
+                <strong id="meta-version" class="mono">v1.0.6</strong>
+              </div>
+              <div class="meta-chip glass-card">
+                <span class="meta-chip__label" data-i18n="meta_size_label">APK Size</span>
+                <strong id="meta-size" class="mono">~4.59 MB</strong>
+              </div>
+              <div class="meta-chip glass-card">
+                <span class="meta-chip__label" data-i18n="meta_req_label">Requirement</span>
+                <strong data-i18n="meta_req_val">Android 8.0+</strong>
+              </div>
+              <div class="meta-chip glass-card">
+                <span class="meta-chip__label" data-i18n="meta_integrity_label">Integrity</span>
+                <strong class="text-emerald" data-i18n="meta_integrity_val">SHA-256 Verified</strong>
+              </div>
+            </div>
           </div>
 
-          <h1>
-            <span data-i18n="hero_title_1">Cinema in Your Pocket.</span><br />
-            <span class="text-accent" data-i18n="hero_title_2">Zero Accounts.</span>
-          </h1>
-
-          <p class="hero__subtitle" data-i18n="hero_subtitle">
-            CineDheu is a fast, native Android streaming and offline media app powered by
-            Media3 ExoPlayer. Watch movies, series, and anime in crisp quality with
-            Picture-in-Picture, multi-audio subtitles, and verified in-app updates.
-          </p>
-
-          <div class="hero__actions">
-            <a id="hero-download-btn" class="btn btn--primary btn--lg"
-              href="https://github.com/code9xrs-hub/CineDheu/releases/latest/download/app-release.apk">
-              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-              <span data-i18n="hero_download">Download CineDheu APK</span>
-            </a>
-
-            <a id="hero-donate-btn" class="btn btn--glass btn--lg" href="#donate">
-              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                  d="M12 21s-6.7-4.35-9.2-8.2C.9 9.85 2.4 5.5 6.4 4.8c2.2-.38 4.2.62 5.6 2.2 1.4-1.58 3.4-2.58 5.6-2.2 4 .7 5.5 5.05 3.6 8-2.5 3.85-9.2 8.2-9.2 8.2z"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span data-i18n="hero_donate">Support Us</span>
-            </a>
-          </div>
-
-          <div class="hero__meta">
-            <div class="meta-chip">
-              <span class="meta-chip__label" data-i18n="meta_version_label">Version</span>
-              <strong id="meta-version">v1.0.6</strong>
+          <!-- 3D Spatial Interactive Mobile & Android TV Preview -->
+          <div class="hero__visual">
+            <div class="preview-toggle" role="tablist" aria-label="Device Preview">
+              <button
+                type="button"
+                class="preview-toggle__btn is-active"
+                data-preview-target="mobile"
+                role="tab"
+                aria-selected="true"
+              >
+                Mobile
+              </button>
+              <button
+                type="button"
+                class="preview-toggle__btn"
+                data-preview-target="tv"
+                role="tab"
+                aria-selected="false"
+              >
+                Android TV
+              </button>
             </div>
-            <div class="meta-chip">
-              <span class="meta-chip__label" data-i18n="meta_size_label">APK Size</span>
-              <strong id="meta-size">~4.59 MB</strong>
-            </div>
-            <div class="meta-chip">
-              <span class="meta-chip__label" data-i18n="meta_req_label">Requirement</span>
-              <strong data-i18n="meta_req_val">Android 8.0+</strong>
-            </div>
-            <div class="meta-chip">
-              <span class="meta-chip__label" data-i18n="meta_integrity_label">Integrity</span>
-              <strong class="text-green" data-i18n="meta_integrity_val">SHA-256 Verified</strong>
+
+            <div class="spatial-stage" id="hero-3d-stage">
+              <div class="spatial-rig" id="hero-3d-rig">
+                <!-- Floating 3D Glass Badges at Distinct Z-Depths -->
+                <div class="float-badge float-badge--z1" data-parallax="0.35">
+                  <span class="float-badge__dot float-badge__dot--red"></span>
+                  <span>4K HDR</span>
+                </div>
+                <div class="float-badge float-badge--z2" data-parallax="0.55">
+                  <span class="float-badge__dot float-badge__dot--purple"></span>
+                  <span>Dheu AI</span>
+                </div>
+                <div class="float-badge float-badge--z3" data-parallax="0.28">
+                  <span class="float-badge__dot float-badge__dot--amber"></span>
+                  <span>Zero Ads</span>
+                </div>
+                <div class="float-badge float-badge--z4" data-parallax="0.45">
+                  <span class="float-badge__dot float-badge__dot--emerald"></span>
+                  <span>SHA-256 Verified</span>
+                </div>
+
+                <!-- Mobile Mockup -->
+                <div class="preview-panel" data-preview-panel="mobile">
+                  <div class="phone-frame">
+                    <div class="phone-frame__notch" aria-hidden="true"></div>
+                    <div class="phone-frame__screen">
+                      <div class="mock-topbar">
+                        <span class="mock-brand">
+                          <img src="assets/cinedheu-logo.svg" alt="" width="16" height="16" class="mock-brand__logo" />
+                          <span><span class="mock-brand__cine">Cine</span><span class="mock-brand__dheu">Dheu</span></span>
+                        </span>
+                        <span class="mock-topbar__icons">
+                          <span class="mock-pill-icon">AI</span>
+                          <span class="mock-pill-icon">↓</span>
+                        </span>
+                      </div>
+
+                      <div class="mock-filters-row">
+                        <span class="mock-filter-chip">Languages</span>
+                        <span class="mock-filter-chip">Genres</span>
+                        <span class="mock-filter-chip mock-filter-chip--accent">4K</span>
+                      </div>
+
+                      <!-- Coverflow Hero Poster with Realistic Artwork -->
+                      <div class="mock-hero-card">
+                        <div class="mock-hero-artwork mock-art--dune">
+                          <div class="mock-art__horizon"></div>
+                          <div class="mock-art__sun"></div>
+                          <div class="mock-art__silhouette"></div>
+                        </div>
+                        <div class="mock-hero-card__overlay">
+                          <span class="mock-badge">4K • DOLBY</span>
+                          <strong>DUNE: PART TWO</strong>
+                          <small>Sci-Fi • Adventure • 2h 46m</small>
+                        </div>
+                      </div>
+
+                      <div class="mock-section-title">
+                        <span>Trending Now</span>
+                        <small>See All →</small>
+                      </div>
+
+                      <div class="mock-row">
+                        <article class="mock-poster mock-art--cyber">
+                          <span class="mock-quality">HD</span>
+                          <span class="mock-rating">★ 8.7</span>
+                          <div class="mock-poster__meta">
+                            <strong>EDGERUNNERS</strong>
+                            <small>Anime</small>
+                          </div>
+                        </article>
+                        <article class="mock-poster mock-art--crimson">
+                          <span class="mock-quality">4K</span>
+                          <span class="mock-rating">★ 9.1</span>
+                          <div class="mock-poster__meta">
+                            <strong>SHŌGUN</strong>
+                            <small>Series</small>
+                          </div>
+                        </article>
+                        <article class="mock-poster mock-art--cosmos">
+                          <span class="mock-quality">FHD</span>
+                          <span class="mock-rating">★ 8.9</span>
+                          <div class="mock-poster__meta">
+                            <strong>INTERSTELLAR</strong>
+                            <small>Sci-Fi</small>
+                          </div>
+                        </article>
+                      </div>
+
+                      <div class="mock-bottombar" aria-hidden="true">
+                        <span class="is-active">Home</span>
+                        <span>Search</span>
+                        <span>Saved</span>
+                        <span>Settings</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Android TV Mockup -->
+                <div class="preview-panel" data-preview-panel="tv" hidden style="display: none;">
+                  <div class="tv-frame">
+                    <div class="tv-screen">
+                      <aside class="tv-rail" aria-hidden="true">
+                        <img src="assets/cinedheu-logo.svg" alt="" width="18" height="18" class="tv-rail__logo" />
+                        <span class="tv-rail__item is-active" title="Home">⌂</span>
+                        <span class="tv-rail__item" title="Search">⌕</span>
+                        <span class="tv-rail__item" title="Watchlist">★</span>
+                        <span class="tv-rail__item" title="Downloads">↓</span>
+                        <span class="tv-rail__item" title="Settings">⚙</span>
+                      </aside>
+
+                      <div class="tv-canvas">
+                        <div class="tv-hero">
+                          <div class="tv-hero__art mock-art--dune">
+                            <div class="mock-art__horizon"></div>
+                            <div class="mock-art__sun"></div>
+                          </div>
+                          <div class="tv-hero__info">
+                            <span class="mock-badge">ANDROID TV • D-PAD FOCUS</span>
+                            <strong>DUNE: PART TWO</strong>
+                            <small>Adaptive 1080p / 4K • Resume 01:12:40</small>
+                          </div>
+                          <div class="tv-hero__play">▶ Play Now</div>
+                        </div>
+
+                        <div class="tv-section-head">
+                          <span>Popular on CineDheu</span>
+                          <small>D-Pad Left / Right</small>
+                        </div>
+
+                        <div class="tv-grid">
+                          <article class="tv-poster is-focused mock-art--crimson">
+                            <span class="mock-rating">★ 9.1</span>
+                            <div class="mock-poster__meta">
+                              <strong>SHŌGUN</strong>
+                              <small>Series</small>
+                            </div>
+                          </article>
+                          <article class="tv-poster mock-art--cyber">
+                            <span class="mock-rating">★ 8.7</span>
+                            <div class="mock-poster__meta">
+                              <strong>EDGERUNNERS</strong>
+                              <small>Anime</small>
+                            </div>
+                          </article>
+                          <article class="tv-poster mock-art--cosmos">
+                            <span class="mock-rating">★ 8.9</span>
+                            <div class="mock-poster__meta">
+                              <strong>INTERSTELLAR</strong>
+                              <small>Movie</small>
+                            </div>
+                          </article>
+                          <article class="tv-poster mock-art--noir">
+                            <span class="mock-rating">★ 8.5</span>
+                            <div class="mock-poster__meta">
+                              <strong>SEVERANCE</strong>
+                              <small>Series</small>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tv-stand"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Interactive Mobile & Android TV Preview Switch -->
-        <div class="hero__visual">
-          <div class="preview-toggle" role="tablist" aria-label="Device Preview">
-            <button type="button" class="preview-toggle__btn is-active" data-preview-target="mobile" role="tab"
-              aria-selected="true">
-              <svg class="preview-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-                <path d="M12 18h.01" />
-              </svg>
-              <span data-i18n="preview_mobile">Mobile</span>
-            </button>
-            <button type="button" class="preview-toggle__btn" data-preview-target="tv" role="tab" aria-selected="false">
-              <svg class="preview-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
-                <polyline points="17 2 12 7 7 2" />
-              </svg>
-              <span data-i18n="preview_tv">Android TV</span>
-            </button>
+      <!-- Features Section (Asymmetric Bento Grid) -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section__head reveal-up">
+            <span class="eyebrow" data-i18n="feat_eyebrow">Built for Speed &amp; Comfort</span>
+            <h2 data-i18n="feat_heading">Everything You Need for Seamless Streaming</h2>
+            <p data-i18n="feat_sub">
+              Designed with a dark liquid-glass UI that stays responsive, light on battery, and effortless to navigate.
+            </p>
           </div>
 
-          <div class="preview-stage">
-            <!-- Mobile Preview (v1.0.6 UI) -->
-            <div class="preview-panel" data-preview-panel="mobile">
-              <div class="phone-frame" aria-hidden="true">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                  <div class="mock-topbar">
-                    <span class="mock-logo">
-                      <img src="assets/cinedheu-logo.svg" alt="" width="18" height="18" class="mock-logo__img" />
+          <div class="bento-grid">
+            <!-- 2 Large Highlight Cards -->
+            <article class="glass-card bento-card bento-card--wide" data-reveal="left">
+              <div class="bento-card__top">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 3 20 12 6 21 6 3" />
+                  </svg>
+                </div>
+                <span class="bento-tag">MEDIA3 EXOPLAYER</span>
+              </div>
+              <h3 data-i18n="feat1_title">Theatre-Grade ExoPlayer</h3>
+              <p data-i18n="feat1_desc">
+                Adaptive Bitrate Streaming, smart preloading (up to 5 min buffer), Data Saver Mode on mobile data,
+                automatic network recovery, and hardware-accelerated decoding.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card bento-card--wide" data-reveal="right">
+              <div class="bento-card__top">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z" />
+                    <path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z" />
+                  </svg>
+                </div>
+                <span class="bento-tag">GEMMA 4 VISION</span>
+              </div>
+              <h3 data-i18n="feat2_title">Dheu AI App Assistant</h3>
+              <p data-i18n="feat2_desc">
+                Upload any movie, series, or anime screenshot to identify it instantly with Gemma 4 Vision,
+                chat in English or বাংলা with pulsing mascot UI, and explore the 19-category app guide.
+              </p>
+            </article>
+
+            <!-- 7 Compact Bento Cards -->
+            <article class="glass-card bento-card" data-reveal="left">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat3_title">Voice Search &amp; Stable Details</h3>
+              <p data-i18n="feat3_desc">
+                Hands-free voice search with auto-submit, recent search chips, and flicker-free TMDb metadata.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card" data-reveal="up">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
+                  <polyline points="17 2 12 7 7 2" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat4_title">Mobile + Android TV &amp; Fire TV</h3>
+              <p data-i18n="feat4_desc">
+                One APK adapts to TV with a left navigation rail, D-pad hero pause/resume, and smooth focus scaling.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card" data-reveal="right">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat_cast_title">Watch by OTT &amp; API Filters</h3>
+              <p data-i18n="feat_cast_desc">
+                Browse Netflix, Prime, JioHotstar, SonyLiv &amp; more with live view counts and Languages/Genres filters.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card" data-reveal="left">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12" />
+                  <path d="m8 11 4 4 4-4" />
+                  <path d="M4 20h16" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat_backup_title">Offline Backup &amp; Downloads</h3>
+              <p data-i18n="feat_backup_desc">
+                Inline circular download progress, episode status icons, and encrypted-free JSON backup &amp; restore.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card" data-reveal="up">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="21" x2="14" y1="4" y2="4" />
+                  <line x1="10" x2="3" y1="4" y2="4" />
+                  <line x1="21" x2="12" y1="12" y2="12" />
+                  <line x1="8" x2="3" y1="12" y2="12" />
+                  <line x1="21" x2="16" y1="20" y2="20" />
+                  <line x1="12" x2="3" y1="20" y2="20" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat_settings_title">Multi-Page Settings &amp; Subtitles</h3>
+              <p data-i18n="feat_settings_desc">
+                Grouped Settings with live Subtitle Studio previews, Playback controls, Continue Watching &amp; Telegram updates.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card" data-reveal="right">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat5_title">Verified OTA Updates</h3>
+              <p data-i18n="feat5_desc">
+                Built-in GitHub Releases updater with Stable &amp; Beta channels and SHA-256 checksum validation.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card bento-card--span3" data-reveal="up">
+              <div class="bento-inline">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="feat6_title">Privacy First, Zero Accounts</h3>
+                  <p data-i18n="feat6_desc">
+                    No sign-up walls, no personal tracking, zero ad SDKs, and automatic offline library fallback when connectivity drops.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Comparison Matrix -->
+      <section id="comparison" class="section section--compact">
+        <div class="container">
+          <div class="section__head reveal-up">
+            <span class="eyebrow" data-i18n="bench_eyebrow">Feature Comparison Matrix</span>
+            <h2 data-i18n="bench_heading">CineDheu v1.0.6 vs Generic OTT APKs</h2>
+            <p data-i18n="bench_sub">
+              Compact <span id="matrix-apk-summary" class="mono">v1.0.6 — ~4.59 MB</span> unified Mobile &amp; Android TV build compared side by side.
+            </p>
+          </div>
+
+          <div class="glass-card matrix-card reveal-up">
+            <div class="matrix-scroll">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th class="col-cinedheu">
                       <span>CineDheu</span>
-                    </span>
-                    <div class="mock-icons">
-                      <span class="mock-circle mock-circle--ai"></span>
-                      <span class="mock-circle"></span>
-                    </div>
-                  </div>
+                      <small id="matrix-cd-version" class="mono">v1.0.6 — ~4.59 MB</small>
+                    </th>
+                    <th>Generic OTT APKs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="matrix-feat">Ad-Free UX</td>
+                    <td class="matrix-yes">
+                      <span class="status-pill status-pill--emerald">✓ 100% Ad-Free &amp; Zero Popups</span>
+                    </td>
+                    <td class="matrix-no">Banner, video &amp; redirect ads</td>
+                  </tr>
+                  <tr>
+                    <td class="matrix-feat">Dheu AI &amp; Voice</td>
+                    <td class="matrix-yes">
+                      <span class="status-pill status-pill--emerald">✓ Gemma 4 Vision + EN/বাংলা Voice</span>
+                    </td>
+                    <td class="matrix-no">No built-in AI or screenshot search</td>
+                  </tr>
+                  <tr>
+                    <td class="matrix-feat">Android TV Support</td>
+                    <td class="matrix-yes">
+                      <span class="status-pill status-pill--emerald">✓ Native TV Rail + D-Pad Focus</span>
+                    </td>
+                    <td class="matrix-no">Phone UI stretched or broken remote focus</td>
+                  </tr>
+                  <tr>
+                    <td class="matrix-feat">Offline Backup</td>
+                    <td class="matrix-yes">
+                      <span class="status-pill status-pill--emerald">✓ Local JSON Export &amp; Safe Merge</span>
+                    </td>
+                    <td class="matrix-no">Cloud account required or unsupported</td>
+                  </tr>
+                  <tr>
+                    <td class="matrix-feat">Verified OTA Updates</td>
+                    <td class="matrix-yes">
+                      <span class="status-pill status-pill--emerald">✓ GitHub Releases + SHA-256 Check</span>
+                    </td>
+                    <td class="matrix-no">Unverified third-party re-uploads</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                  <div class="mock-filter-row">
-                    <span class="mock-filter-pill">
-                      <span data-i18n="mock_filter_languages">Languages</span>
-                      <svg class="mock-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.4">
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </span>
-                    <span class="mock-filter-pill">
-                      <span data-i18n="mock_filter_genres">Genres</span>
-                      <svg class="mock-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.4">
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </span>
-                  </div>
+      <!-- Official GitHub Release -->
+      <section id="release" class="section section--compact">
+        <div class="container">
+          <div class="release-panel glass-card">
+            <div class="release-panel__info" data-reveal="left">
+              <span class="eyebrow" data-i18n="rel_eyebrow">Official GitHub Release</span>
+              <h2 id="release-title">CineDheu v1.0.6</h2>
+              <p id="release-date" class="release-panel__date mono">Released Dec 4, 2026</p>
+              <ul id="release-notes" class="release-notes">
+                <li data-i18n="rel_note_1">Android TV Hero Slider focus &amp; D-pad navigation fix.</li>
+                <li data-i18n="rel_note_2">Zero-recomposition TV focus scaling for lag-free navigation.</li>
+                <li data-i18n="rel_note_3">Faster poster loading with shared Coil cache keys &amp; crisp 180ms transitions.</li>
+              </ul>
+            </div>
 
-                  <div class="mock-coverflow">
-                    <div class="mock-cf-card mock-cf-card--side mock-cf-card--left"></div>
-                    <div class="mock-cf-card mock-cf-card--center"></div>
-                    <div class="mock-cf-card mock-cf-card--side mock-cf-card--right"></div>
-                  </div>
-
-                  <div class="mock-ott-row">
-                    <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--red"></span>Netflix</span>
-                    <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--blue"></span>Prime</span>
-                    <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--gold"></span>Hotstar</span>
-                  </div>
-
-                  <div class="mock-section-title" data-i18n="mock_trending">Trending Now</div>
-                  <div class="mock-row">
-                    <div class="mock-poster">
-                      <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                          aria-hidden="true">
-                          <polygon
-                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                        </svg> 8.9</span>
-                      <span class="mock-views"><svg class="mock-eye-icon" viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="2.2">
-                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </svg>15.0K</span>
-                    </div>
-                    <div class="mock-poster mock-poster--alt">
-                      <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                          aria-hidden="true">
-                          <polygon
-                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                        </svg> 8.6</span>
-                      <span class="mock-views"><svg class="mock-eye-icon" viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="2.2">
-                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </svg>9.4K</span>
-                    </div>
-                    <div class="mock-poster mock-poster--dark">
-                      <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                          aria-hidden="true">
-                          <polygon
-                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                        </svg> 9.1</span>
-                      <span class="mock-views"><svg class="mock-eye-icon" viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="2.2">
-                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </svg>12.2K</span>
-                    </div>
-                  </div>
-                  <div class="mock-bottom-nav">
-                    <span class="active" data-i18n="mock_nav_home">Home</span>
-                    <span data-i18n="mock_nav_search">Search</span>
-                    <span data-i18n="mock_nav_watchlist">Watchlist</span>
-                    <span data-i18n="mock_nav_settings">Settings</span>
-                  </div>
+            <div class="release-panel__actions" data-reveal="right">
+              <div class="checksum-box">
+                <div class="checksum-box__header">
+                  <span data-i18n="rel_sha_label">SHA-256 Checksum</span>
+                  <button id="copy-sha-btn" type="button" class="copy-btn" data-i18n="rel_copy">Copy</button>
                 </div>
+                <code id="release-sha" class="mono" data-i18n="rel_sha_fetching">Fetching release checksum...</code>
+              </div>
+
+              <a
+                id="panel-download-btn"
+                class="btn btn--primary btn--full"
+                href="https://github.com/code9xrs-hub/CineDheu/releases/latest/download/app-release.apk"
+                data-i18n="rel_download_btn"
+              >
+                Download Verified APK
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Setup -->
+      <section id="install" class="section">
+        <div class="container">
+          <div class="section__head reveal-up">
+            <span class="eyebrow" data-i18n="inst_eyebrow">Quick Setup</span>
+            <h2 data-i18n="inst_heading">Install in 3 Simple Steps</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card glass-card" data-reveal="left">
+              <span class="step-num mono">01</span>
+              <h3 data-i18n="inst1_title">Download the APK</h3>
+              <p data-i18n="inst1_desc">
+                Tap any Download button on this page to get the signed app-release.apk directly from GitHub Releases.
+              </p>
+            </div>
+            <div class="step-card glass-card" data-reveal="up">
+              <span class="step-num mono">02</span>
+              <h3 data-i18n="inst2_title">Allow App Install</h3>
+              <p data-i18n="inst2_desc">
+                Open the downloaded file and allow Install unknown apps for your browser or file manager when Android prompts.
+              </p>
+            </div>
+            <div class="step-card glass-card" data-reveal="right">
+              <span class="step-num mono">03</span>
+              <h3 data-i18n="inst3_title">Launch &amp; Stream</h3>
+              <p data-i18n="inst3_desc">
+                Open CineDheu, explore the catalogue, and stay updated automatically from Settings → App Updates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support & Donation Section -->
+      <section id="donate" class="section section--compact">
+        <div class="container">
+          <div class="donate-panel glass-card">
+            <div class="donate-panel__content" data-reveal="left">
+              <span class="eyebrow" data-i18n="donate_eyebrow">Support CineDheu</span>
+              <h2 data-i18n="donate_heading">Keep the Waves Rolling</h2>
+              <p class="donate-panel__lead" data-i18n="donate_lead">
+                CineDheu is 100% free, ad-free, and built with passion. If the app makes your movie nights better,
+                buy us a coffee—every small contribution helps power faster updates and keep the experience smooth.
+              </p>
+              <div class="donate-badges">
+                <span class="donate-badge donate-badge--bkash" data-i18n="donate_badge_bkash">bKash Send Money</span>
+                <span class="donate-badge donate-badge--binance" data-i18n="donate_badge_binance">Binance Pay</span>
+                <span class="donate-badge" data-i18n="donate_badge_bqr">Bangla QR Supported</span>
               </div>
             </div>
 
-            <!-- Android TV Preview (v1.0.6 UI) -->
-            <div class="preview-panel" data-preview-panel="tv" hidden>
-              <div class="tv-frame" aria-hidden="true">
-                <div class="tv-screen">
-                  <aside class="tv-rail">
-                    <div class="tv-rail__logo">
-                      <img src="assets/cinedheu-logo.svg" alt="" width="18" height="18" class="mock-logo__img" />
-                    </div>
-                    <span class="tv-rail__item is-focused" title="Home">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                      </svg>
-                    </span>
-                    <span class="tv-rail__item" title="Search">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8" />
-                        <path d="m21 21-4.3-4.3" />
-                      </svg>
-                    </span>
-                    <span class="tv-rail__item" title="Watchlist">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-                      </svg>
-                    </span>
-                    <span class="tv-rail__item" title="Downloads">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                        <polyline points="7 10 12 15 17 10" />
-                        <line x1="12" x2="12" y1="15" y2="3" />
-                      </svg>
-                    </span>
-                    <span class="tv-rail__item" title="Settings">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3" />
-                        <path
-                          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                      </svg>
-                    </span>
-                  </aside>
+            <div class="donate-qr-box" data-reveal="right">
+              <div class="qr-toggle" role="tablist" aria-label="Select Donation QR">
+                <button
+                  type="button"
+                  class="qr-toggle__btn is-active"
+                  data-qr-target="bangla"
+                  role="tab"
+                  aria-selected="true"
+                  data-i18n="qr_tab_bangla"
+                >
+                  Bangla QR
+                </button>
+                <button
+                  type="button"
+                  class="qr-toggle__btn"
+                  data-qr-target="binance"
+                  role="tab"
+                  aria-selected="false"
+                  data-i18n="qr_tab_binance"
+                >
+                  Binance QR
+                </button>
+              </div>
 
-                  <div class="tv-content">
-                    <div class="mock-filter-row">
-                      <span class="mock-filter-pill mock-filter-pill--tv">
-                        <span data-i18n="mock_filter_languages">Languages</span>
-                        <svg class="mock-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2.4">
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </span>
-                      <span class="mock-filter-pill mock-filter-pill--tv">
-                        <span data-i18n="mock_filter_genres">Genres</span>
-                        <svg class="mock-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2.4">
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </span>
-                    </div>
-
-                    <div class="tv-coverflow">
-                      <div class="tv-cf-card tv-cf-card--side tv-cf-card--left"></div>
-                      <div class="tv-cf-card tv-cf-card--center tv-cf-card--focused"></div>
-                      <div class="tv-cf-card tv-cf-card--side tv-cf-card--right"></div>
-                    </div>
-
-                    <div class="mock-ott-row">
-                      <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--red"></span>Netflix</span>
-                      <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--blue"></span>Prime</span>
-                      <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--gold"></span>Hotstar</span>
-                      <span class="mock-ott-chip"><span class="mock-ott-dot mock-ott-dot--purple"></span>SonyLiv</span>
-                    </div>
-
-                    <div class="mock-section-title" data-i18n="mock_trending">Trending Now</div>
-                    <div class="tv-poster-grid">
-                      <div class="tv-poster tv-poster--focused">
-                        <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <polygon
-                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                          </svg> 9.2</span>
-                        <span class="mock-views"><svg class="mock-eye-icon" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2">
-                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                            <circle cx="12" cy="12" r="3" />
-                          </svg>15.7K</span>
-                      </div>
-                      <div class="tv-poster mock-poster--alt">
-                        <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <polygon
-                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                          </svg> 8.8</span>
-                        <span class="mock-views"><svg class="mock-eye-icon" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2">
-                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                            <circle cx="12" cy="12" r="3" />
-                          </svg>8.1K</span>
-                      </div>
-                      <div class="tv-poster mock-poster--dark">
-                        <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <polygon
-                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                          </svg> 8.7</span>
-                      </div>
-                      <div class="tv-poster">
-                        <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <polygon
-                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                          </svg> 9.0</span>
-                      </div>
-                      <div class="tv-poster mock-poster--alt">
-                        <span class="mock-rating"><svg class="mock-star-icon" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <polygon
-                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                          </svg> 8.5</span>
-                      </div>
-                    </div>
+              <div class="donate-panel__qr" data-qr-panel="bangla">
+                <div class="donate-qr-card">
+                  <img
+                    src="assets/donate-qr.jpg"
+                    alt="CineDheu Donation bKash Bangla QR Code"
+                    class="donate-qr-img"
+                    loading="eager"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="qr-fallback" style="display: none;" aria-label="Bangla QR Fallback">
+                    <svg viewBox="0 0 120 120" width="160" height="160" fill="none">
+                      <rect width="120" height="120" rx="10" fill="#ffffff" />
+                      <rect x="10" y="10" width="32" height="32" rx="4" stroke="#E2136E" stroke-width="6" />
+                      <rect x="20" y="20" width="12" height="12" fill="#E2136E" />
+                      <rect x="78" y="10" width="32" height="32" rx="4" stroke="#E2136E" stroke-width="6" />
+                      <rect x="88" y="20" width="12" height="12" fill="#E2136E" />
+                      <rect x="10" y="78" width="32" height="32" rx="4" stroke="#E2136E" stroke-width="6" />
+                      <rect x="20" y="88" width="12" height="12" fill="#E2136E" />
+                      <path d="M52 14h16v12H52zM50 38h20v12H50zM14 52h24v14H14zM52 54h16v16H52zM78 52h28v14H78zM54 78h22v14H54zM84 80h22v26H84z" fill="#111827" />
+                    </svg>
+                    <span>bKash / Bangla QR</span>
                   </div>
                 </div>
-                <div class="tv-stand"></div>
+                <p class="donate-qr-caption" data-i18n="donate_bkash_caption">bKash / Bangla QR — Scan to Send Money</p>
+              </div>
+
+              <div class="donate-panel__qr" data-qr-panel="binance" hidden style="display: none;">
+                <div class="donate-qr-card donate-qr-card--binance">
+                  <img
+                    src="assets/donate-binance-qr.jpg"
+                    alt="CineDheu Donation Binance Pay QR Code"
+                    class="donate-qr-img"
+                    loading="eager"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="qr-fallback" style="display: none;" aria-label="Binance Pay QR Fallback">
+                    <svg viewBox="0 0 120 120" width="160" height="160" fill="none">
+                      <rect width="120" height="120" rx="10" fill="#ffffff" />
+                      <rect x="10" y="10" width="32" height="32" rx="4" stroke="#D97706" stroke-width="6" />
+                      <rect x="20" y="20" width="12" height="12" fill="#D97706" />
+                      <rect x="78" y="10" width="32" height="32" rx="4" stroke="#D97706" stroke-width="6" />
+                      <rect x="88" y="20" width="12" height="12" fill="#D97706" />
+                      <rect x="10" y="78" width="32" height="32" rx="4" stroke="#D97706" stroke-width="6" />
+                      <rect x="20" y="88" width="12" height="12" fill="#D97706" />
+                      <path d="M60 44l14 14-14 14-14-14 14-14zM50 16h20v12H50zM16 52h18v14H16zM86 52h18v14H86zM52 86h18v18H52zM80 82h26v24H80z" fill="#111827" />
+                    </svg>
+                    <span>Binance Pay QR</span>
+                  </div>
+                </div>
+                <p class="donate-qr-caption" data-i18n="donate_binance_caption">Binance Pay — Scan with Binance App</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Features Section -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow" data-i18n="feat_eyebrow">Built for Speed &amp; Comfort</span>
-          <h2 data-i18n="feat_heading">Everything You Need for Seamless Streaming</h2>
-          <p data-i18n="feat_sub">
-            Designed with a dark liquid-glass UI that stays responsive, light on battery, and
-            effortless to navigate.
+    <!-- Minimal Glass Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand-wrap">
+          <div class="footer__brand">
+            <img src="assets/cinedheu-logo.svg" alt="" width="24" height="24" class="footer__logo" />
+            <strong>CineDheu</strong>
+            <span data-i18n="footer_tag">• Native Android &amp; Android TV OTT Client</span>
+          </div>
+          <p class="footer__disclaimer">
+            Zero personal data collection, zero ads. CineDheu respects provider access permissions and verifies releases via SHA-256.
           </p>
         </div>
 
-        <div class="features-grid">
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polygon points="6 3 20 12 6 21 6 3" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat1_title">Theatre-Grade ExoPlayer</h3>
-            <p data-i18n="feat1_desc">
-              Always-landscape playback with 480p to 1080p stream switching, adaptive smart
-              preloading (up to 5 min buffer), rounded seek bar, and hardware decoding.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-                <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-                <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat2_title">Dheu AI App Assistant</h3>
-            <p data-i18n="feat2_desc">
-              Built-in AI guide with an animated wave mascot, voice typing, Bengali &amp; English
-              support, and a 19-category user-facing knowledge system.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                <line x1="12" x2="12" y1="19" y2="22" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat3_title">Voice Search &amp; Stable Details</h3>
-            <p data-i18n="feat3_desc">
-              Hands-free voice search that auto-submits when speech completes, recent search
-              chips, and stable detail-page metadata without image flickering.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
-                <polyline points="17 2 12 7 7 2" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat4_title">Mobile + Android TV &amp; Fire TV</h3>
-            <p data-i18n="feat4_desc">
-              One APK adapts automatically to Android TV, Google TV, and Fire TV with a left
-              navigation rail, 5/6-column grids, and smooth zoom-in D-pad remote focus.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect width="7" height="7" x="3" y="3" rx="1" />
-                <rect width="7" height="7" x="14" y="3" rx="1" />
-                <rect width="7" height="7" x="14" y="14" rx="1" />
-                <rect width="7" height="7" x="3" y="14" rx="1" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat_cast_title">Watch by OTT &amp; API Filters</h3>
-            <p data-i18n="feat_cast_desc">
-              Browse Netflix, Prime, JioHotstar, SonyLiv &amp; more with live poster view counts,
-              Community Verdict, and full-screen Languages &amp; Genres filters.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" x2="12" y1="15" y2="3" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat_backup_title">Offline Backup &amp; Restore</h3>
-            <p data-i18n="feat_backup_desc">
-              Export and import Watchlist, Continue Watching, Search History, and Preferences
-              locally as JSON with Safe Merge and duplicate protection.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <line x1="21" x2="14" y1="4" y2="4" />
-                <line x1="10" x2="3" y1="4" y2="4" />
-                <line x1="21" x2="12" y1="12" y2="12" />
-                <line x1="8" x2="3" y1="12" y2="12" />
-                <line x1="21" x2="16" y1="20" y2="20" />
-                <line x1="12" x2="3" y1="20" y2="20" />
-                <line x1="14" x2="14" y1="2" y2="6" />
-                <line x1="8" x2="8" y1="10" y2="14" />
-                <line x1="16" x2="16" y1="18" y2="22" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat_settings_title">Multi-Page Settings &amp; Subtitles</h3>
-            <p data-i18n="feat_settings_desc">
-              Organized Settings subpages for Playback, live Subtitle Studio (size, color &amp;
-              edge preview), Downloads, Updates, and Support CineDheu.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path
-                  d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat5_title">Verified OTA Updates</h3>
-            <p data-i18n="feat5_desc">
-              Built-in GitHub Releases updater with Stable &amp; Beta channels, SHA-256 digest
-              checks, and signing certificate validation.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <div class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <h3 data-i18n="feat6_title">Privacy First, Zero Accounts</h3>
-            <p data-i18n="feat6_desc">
-              No sign-up walls, no personal tracking, and automatic offline-mode fallback when
-              your internet connection drops.
-            </p>
-          </article>
+        <div class="footer__links">
+          <a href="https://github.com/code9xrs-hub/CineDheu" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a>
+          <a href="https://github.com/code9xrs-hub/CineDheu/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_releases">Releases</a>
+          <a href="https://github.com/code9xrs-hub/CineDheu/issues" target="_blank" rel="noopener noreferrer">Issues / Community</a>
         </div>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- Comparison & Benchmark -->
-    <section id="benchmark" class="section section--compact">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow" data-i18n="bench_eyebrow">Comparison &amp; Benchmark</span>
-          <h2 data-i18n="bench_heading">CineDheu v1.0.6 vs Others</h2>
-          <p data-i18n="bench_sub">
-            Unified Mobile + Android TV Jetpack Compose build with Watch by OTT, Coverflow Hero,
-            Gemma 4 Dheu AI, offline JSON backup, and zero-ad playback.
-          </p>
-        </div>
-
-        <div class="glass-card benchmark-chart-card">
-          <img src="assets/benchmark-chart.svg"
-            alt="CineDheu v1.0.6 vs MovieLinkBD vs MovieBox Comparison & Benchmark Chart" class="benchmark-chart-img" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Release Info & Checksum -->
-    <section id="release" class="section section--compact">
-      <div class="container">
-        <div class="release-panel glass-card">
-          <div class="release-panel__info">
-            <span class="eyebrow" data-i18n="rel_eyebrow">Official GitHub Release</span>
-            <h2 id="release-title">CineDheu v1.0.6</h2>
-            <p id="release-date" class="release-panel__date" data-i18n="rel_date_fallback">Published on GitHub Releases
-            </p>
-            <ul id="release-notes" class="release-notes">
-              <li data-i18n="rel_note_1">Dheu AI Screenshot Search (Gemma 4 Vision) &amp; pulsing mascot chat UI.</li>
-              <li data-i18n="rel_note_2">Live circular download progress, tap-to-pause/resume &amp; episode status
-                icons.</li>
-              <li data-i18n="rel_note_3">Redesigned Settings, Data Saver Mode, Telegram link &amp; adaptive network
-                recovery.</li>
-            </ul>
-          </div>
-
-          <div class="release-panel__actions">
-            <div class="checksum-box">
-              <div class="checksum-box__header">
-                <span data-i18n="rel_sha_label">SHA-256 Checksum</span>
-                <button id="copy-sha-btn" type="button" class="copy-btn" data-i18n="rel_copy">Copy</button>
-              </div>
-              <code id="release-sha" data-i18n="rel_sha_fetching">Fetching release checksum...</code>
-            </div>
-
-            <a id="panel-download-btn" class="btn btn--primary btn--full"
-              href="https://github.com/code9xrs-hub/CineDheu/releases/latest/download/app-release.apk"
-              data-i18n="rel_download_btn">
-              Download Verified APK
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Installation Guide -->
-    <section id="install" class="section">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow" data-i18n="inst_eyebrow">Quick Setup</span>
-          <h2 data-i18n="inst_heading">Install in 3 Simple Steps</h2>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card glass-card">
-            <span class="step-num">01</span>
-            <h3 data-i18n="inst1_title">Download the APK</h3>
-            <p data-i18n="inst1_desc">Tap any Download button on this page to get the signed app-release.apk directly
-              from GitHub Releases.</p>
-          </div>
-          <div class="step-card glass-card">
-            <span class="step-num">02</span>
-            <h3 data-i18n="inst2_title">Allow App Install</h3>
-            <p data-i18n="inst2_desc">Open the downloaded file and allow Install unknown apps for your browser or file
-              manager when Android prompts.</p>
-          </div>
-          <div class="step-card glass-card">
-            <span class="step-num">03</span>
-            <h3 data-i18n="inst3_title">Launch &amp; Stream</h3>
-            <p data-i18n="inst3_desc">Open CineDheu, explore the catalogue, and stay updated automatically from Settings
-              → App Updates.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Support & Donation Section -->
-    <section id="donate" class="section section--compact">
-      <div class="container">
-        <div class="donate-panel glass-card">
-          <div class="donate-panel__content">
-            <span class="eyebrow" data-i18n="donate_eyebrow">Support CineDheu</span>
-            <h2 data-i18n="donate_heading">Keep the Waves Rolling</h2>
-            <p class="donate-panel__lead" data-i18n="donate_lead">
-              CineDheu is 100% free, ad-free, and built with passion. If the app makes your movie nights better, buy us
-              a coffee—every small contribution helps power faster updates and keep the experience smooth.
-            </p>
-            <div class="donate-badges">
-              <span class="donate-badge donate-badge--bkash" data-i18n="donate_badge_bkash">bKash Send Money</span>
-              <span class="donate-badge donate-badge--binance" data-i18n="donate_badge_binance">Binance Pay</span>
-              <span class="donate-badge" data-i18n="donate_badge_bqr">Bangla QR Supported</span>
-            </div>
-          </div>
-
-          <div class="donate-qr-box">
-            <div class="qr-toggle" role="tablist" aria-label="Select Donation QR">
-              <button type="button" class="qr-toggle__btn is-active" data-qr-target="bangla" role="tab"
-                aria-selected="true" data-i18n="qr_tab_bangla">
-                Bangla QR
-              </button>
-              <button type="button" class="qr-toggle__btn" data-qr-target="binance" role="tab" aria-selected="false"
-                data-i18n="qr_tab_binance">
-                Binance QR
-              </button>
-            </div>
-
-            <div class="donate-panel__qr" data-qr-panel="bangla">
-              <div class="donate-qr-card">
-                <img src="assets/donate-qr.jpg" alt="CineDheu Donation bKash Bangla QR Code" class="donate-qr-img"
-                  loading="lazy" />
-              </div>
-              <p class="donate-qr-caption" data-i18n="donate_bkash_caption">bKash / Bangla QR — Scan to Send Money</p>
-            </div>
-
-            <div class="donate-panel__qr" data-qr-panel="binance" hidden style="display: none;">
-              <div class="donate-qr-card donate-qr-card--binance">
-                <img src="assets/donate-binance-qr.jpg" alt="CineDheu Donation Binance Pay QR Code (TNLLC)"
-                  class="donate-qr-img" loading="lazy" />
-              </div>
-              <p class="donate-qr-caption" data-i18n="donate_binance_caption">Binance Pay — Scan with Binance App</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <img src="assets/cinedheu-logo.svg" alt="" width="24" height="24" class="footer__logo" />
-        <strong>CineDheu</strong>
-        <span data-i18n="footer_tag">• Native Android OTT Client</span>
-      </div>
-      <div class="footer__links">
-        <a href="https://github.com/code9xrs-hub/CineDheu" target="_blank" rel="noopener noreferrer"
-          data-i18n="footer_github">GitHub</a>
-        <a href="https://github.com/code9xrs-hub/CineDheu/releases" target="_blank" rel="noopener noreferrer"
-          data-i18n="footer_releases">Releases</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/i18n.js?v=20261128a"></script>
-  <script src="js/app.js?v=20261128a"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/i18n.js?v=20261204a" defer></script>
+  <script src="js/app.js?v=20261204a" defer></script>
 </body>
-
 </html>
