@@ -5,7 +5,7 @@ const LATEST_RELEASE_API = `${REPO_API}/releases/latest`;
 const SHIELDS_STARS_API = `https://img.shields.io/github/stars/${GITHUB_OWNER}/${GITHUB_REPO}.json`;
 const FALLBACK_DOWNLOAD_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/app-release.apk`;
 const FALLBACK_SHA256 = "5aaa71c1755c08bdacdb3e26e5c0cba61062cb2ddfbd7dbed68b6cf3df4e7956";
-const RELEASE_CACHE_KEY = "cinedheu_release_cache_v1";
+const RELEASE_CACHE_KEY = "cinedheu_release_cache_v106";
 const STARS_CACHE_KEY = "cinedheu_stars_cache_v1";
 
 function formatBytes(bytes) {
@@ -105,28 +105,26 @@ async function loadLatestRelease() {
 
     const formattedSize = apkAsset?.size ? formatBytes(apkAsset.size) : "~4.60 MB";
     let noteLines = [];
-    if (release.body) {
+    const jsonAsset = assets.find((a) => a.name === "release.json");
+    if (jsonAsset?.browser_download_url) {
+      try {
+        const rjRes = await fetch(jsonAsset.browser_download_url, { cache: "no-store" });
+        if (rjRes.ok) {
+          const rj = await rjRes.json();
+          if (Array.isArray(rj.releaseNotes)) {
+            noteLines = rj.releaseNotes.map((n) => String(n).trim()).filter(Boolean);
+          }
+        }
+      } catch (_) {
+        // Fallback to release.body
+      }
+    }
+
+    if (noteLines.length === 0 && release.body) {
       noteLines = release.body
         .split(/\r?\n/)
         .map((line) => line.replace(/^[-*]\s*/, "").replace(/\*\*/g, "").trim())
         .filter((line) => line.length > 0 && !line.startsWith("#"));
-    }
-
-    if (noteLines.length === 0) {
-      const jsonAsset = assets.find((a) => a.name === "release.json");
-      if (jsonAsset?.browser_download_url) {
-        try {
-          const rjRes = await fetch(jsonAsset.browser_download_url, { cache: "no-store" });
-          if (rjRes.ok) {
-            const rj = await rjRes.json();
-            if (Array.isArray(rj.releaseNotes)) {
-              noteLines = rj.releaseNotes.map((n) => String(n).trim()).filter(Boolean);
-            }
-          }
-        } catch (_) {
-          // Keep static fallback notes
-        }
-      }
     }
 
     const digest = apkAsset?.digest?.replace(/^sha256:/i, "") || (tag === "v1.0.6" ? FALLBACK_SHA256 : "");
