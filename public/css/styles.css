@@ -1426,54 +1426,215 @@ h1 {
 
 @media (max-width: 640px) {
   .container {
-    width: min(1160px, calc(100% - 28px));
+    width: min(1160px, calc(100% - 26px));
   }
 
   .topbar__inner {
-    height: 62px;
+    height: 60px;
     gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand__crest {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand__name {
+    font-size: 1rem;
   }
 
   .brand__tag {
     display: none;
   }
 
+  .topbar__actions {
+    gap: 6px;
+  }
+
+  .lang-select,
+  .topbar__star,
+  .btn--sm {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+    border-radius: 9px;
+  }
+
   .hero {
-    padding: 36px 0 34px;
+    padding: 30px 0 32px;
+  }
+
+  .hero__grid {
+    gap: 28px;
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 7.2vw, 2.4rem);
+    line-height: 1.08;
+  }
+
+  .hero__subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 20px;
+  }
+
+  .hero__cta {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .hero__cta .btn--lg {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    font-size: 0.92rem;
   }
 
   .hero__meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .meta-chip {
+    padding: 10px 11px;
+  }
+
+  .meta-chip strong {
+    font-size: 0.82rem;
+  }
+
+  .spatial-stage {
+    padding: 12px 2px;
   }
 
   .spatial-rig {
-    transform: rotateY(-5deg) rotateX(3deg);
+    transform: rotateY(-4deg) rotateX(2deg);
   }
 
-  .float-badge--z1 { left: -8px; }
-  .float-badge--z2 { right: -8px; }
-  .float-badge--z3 { left: -8px; }
-  .float-badge--z4 { right: -8px; }
+  .phone-frame {
+    width: min(272px, calc(100vw - 44px));
+  }
+
+  .float-badge {
+    font-size: 0.68rem;
+    padding: 5px 10px;
+  }
+
+  .float-badge--z1 { top: 14px; left: -6px; }
+  .float-badge--z2 { top: 82px; right: -6px; }
+  .float-badge--z3 { bottom: 92px; left: -6px; }
+  .float-badge--z4 { bottom: 18px; right: -6px; }
 
   .tv-frame {
     width: 100%;
   }
 
   .tv-screen {
-    height: 230px;
+    grid-template-columns: 36px 1fr;
+    height: auto;
+    min-height: 215px;
+  }
+
+  .tv-hero {
+    height: 98px;
+    padding: 10px;
   }
 
   .tv-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .tv-poster {
+    min-height: 78px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .section--compact {
+    padding: 28px 0;
+  }
+
+  .section__head {
+    margin-bottom: 24px;
+  }
+
+  .section__head h2,
+  .release-panel__info h2,
+  .donate-panel__content h2 {
+    font-size: 1.48rem;
+    line-height: 1.2;
+  }
+
+  .section__head p,
+  .donate-panel__lead {
+    font-size: 0.9rem;
+  }
+
+  .bento-grid {
+    gap: 12px;
+  }
+
+  .bento-card,
+  .bento-card--wide,
+  .bento-card--span3 {
+    padding: 18px;
+  }
+
+  .bento-inline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 12px;
+    font-size: 0.82rem;
+  }
+
+  .status-pill {
+    font-size: 0.74rem;
+    padding: 4px 9px;
+  }
+
   .release-panel,
   .donate-panel {
     padding: 20px;
+    gap: 20px;
   }
 
   .donate-qr-card {
     width: 212px;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar__actions {
+    gap: 4px;
+  }
+
+  .brand__name {
+    font-size: 0.94rem;
+  }
+
+  .lang-select,
+  .topbar__star,
+  .btn--sm {
+    padding: 0 7px;
+    font-size: 0.72rem;
   }
 }
 

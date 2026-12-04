@@ -1,4 +1,4 @@
-﻿const COUNTRY_TO_LANG = {
+const COUNTRY_TO_LANG = {
   BD: "bn",
   IN: "hi",
   SA: "ar", AE: "ar", EG: "ar", QA: "ar", KW: "ar", OM: "ar", BH: "ar",
