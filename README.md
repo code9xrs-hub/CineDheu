@@ -37,10 +37,10 @@ A lightweight, native Android OTT streaming and offline media app crafted with a
 ---
 
 ## What's New in v1.0.7
-- **Online & Local Subtitles:** Search and download subtitles via SubDL & OpenSubtitles using your own API keys (with exact TMDb movie/episode matching), load local `.srt`/`.vtt` files, adjust timing sync (`±0.5s`), customize vertical position, and auto-load saved subtitles offline & online
-- **Configurable Download Queue & Parallel Episode Downloads:** Set max concurrent downloads (`1` to `4`, default sequential `1`) with `Queued`/`Cancel` notifications, plus multi-select episode **Parallel Download** with automatic quality selection
-- **Splash Screen OTA Check & Voice Search:** Automatic GitHub Releases version check on the Splash Screen and higher-accuracy voice search
-- **Android TV Hero Slider & D-Pad Polish:** Eliminated double-focus and scroll jitter on TV Hero Slider, plus full D-pad focus polish across dialogs, settings, and player sheets
+- **Online & Local Subtitles:** SubDL, OpenSubtitles, local SRT/VTT, sync, position & auto-cache
+- **Download Queue & Parallel Episodes:** Configurable queue (1–4) & batch episode downloads
+- **Splash OTA & Voice Search:** Startup version check & clearer voice recognition
+- **Android TV D-Pad Polish:** Hero Slider focus fix & full remote navigation polish
 
 ---
 
