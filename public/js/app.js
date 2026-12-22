@@ -4,20 +4,20 @@ const REPO_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
 const LATEST_RELEASE_API = `${REPO_API}/releases/latest`;
 const SHIELDS_STARS_API = `https://img.shields.io/github/stars/${GITHUB_OWNER}/${GITHUB_REPO}.json`;
 const FALLBACK_DOWNLOAD_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/app-release.apk`;
-const FALLBACK_SHA256 = "5aaa71c1755c08bdacdb3e26e5c0cba61062cb2ddfbd7dbed68b6cf3df4e7956";
-const RELEASE_CACHE_KEY = "cinedheu_release_cache_v106";
+const FALLBACK_SHA256 = "144511791b0d43ecf818640a1c900532e782c201f622b124ebdd66e7a6698338";
+const RELEASE_CACHE_KEY = "cinedheu_release_cache_v107";
 const STARS_CACHE_KEY = "cinedheu_stars_cache_v1";
 
 function formatBytes(bytes) {
-  if (!bytes || bytes <= 0) return "~4.59 MB";
+  if (!bytes || bytes <= 0) return "~4.65 MB";
   const mb = bytes / (1024 * 1024);
   return mb >= 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${mb.toFixed(2)} MB`;
 }
 
 function formatDate(isoString) {
-  if (!isoString) return "Released Dec 4, 2026";
+  if (!isoString) return "Released Dec 22, 2026";
   const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return "Released Dec 4, 2026";
+  if (Number.isNaN(date.getTime())) return "Released Dec 22, 2026";
   return `Released ${date.toLocaleDateString(undefined, {
     year: "numeric",
     month: "short",
@@ -34,8 +34,8 @@ function setDownloadHref(url) {
 
 function applyReleaseData(data) {
   if (!data) return;
-  const tag = data.tag || "v1.0.6";
-  const formattedSize = data.formattedSize || "~4.60 MB";
+  const tag = data.tag || "v1.0.7";
+  const formattedSize = data.formattedSize || "~4.65 MB";
   setDownloadHref(data.downloadUrl || FALLBACK_DOWNLOAD_URL);
 
   window.__cinedheuLatestTag = tag;
@@ -77,7 +77,7 @@ function applyReleaseData(data) {
 
   const shaEl = document.getElementById("release-sha");
   if (shaEl) {
-    shaEl.textContent = data.sha256 || (tag === "v1.0.6" ? FALLBACK_SHA256 : "See app-release.apk.sha256 on GitHub Releases");
+    shaEl.textContent = data.sha256 || (tag === "v1.0.7" ? FALLBACK_SHA256 : "See app-release.apk.sha256 on GitHub Releases");
   }
 }
 
@@ -97,13 +97,13 @@ async function loadLatestRelease() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const release = await res.json();
 
-    const tag = release.tag_name || "v1.0.6";
+    const tag = release.tag_name || "v1.0.7";
     const assets = Array.isArray(release.assets) ? release.assets : [];
     const apkAsset =
       assets.find((a) => a.name === "app-release.apk") ||
       assets.find((a) => a.name && a.name.endsWith(".apk"));
 
-    const formattedSize = apkAsset?.size ? formatBytes(apkAsset.size) : "~4.60 MB";
+    const formattedSize = apkAsset?.size ? formatBytes(apkAsset.size) : "~4.65 MB";
     let noteLines = [];
     const jsonAsset = assets.find((a) => a.name === "release.json");
     if (jsonAsset?.browser_download_url) {
@@ -127,7 +127,7 @@ async function loadLatestRelease() {
         .filter((line) => line.length > 0 && !line.startsWith("#"));
     }
 
-    const digest = apkAsset?.digest?.replace(/^sha256:/i, "") || (tag === "v1.0.6" ? FALLBACK_SHA256 : "");
+    const digest = apkAsset?.digest?.replace(/^sha256:/i, "") || (tag === "v1.0.7" ? FALLBACK_SHA256 : "");
     const payload = {
       tag,
       name: release.name || `CineDheu ${tag}`,

@@ -1,20 +1,20 @@
 :root {
-  --bg: #060609;
+  --bg: #08090d;
   --surface: rgba(255, 255, 255, 0.03);
-  --surface-elevated: rgba(18, 20, 29, 0.78);
+  --surface-elevated: rgba(17, 19, 26, 0.88);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f5f7fb;
-  --text-secondary: #a1a8bc;
-  --text-muted: #6f778d;
-  --accent: #e50914;
-  --accent-deep: #dc2626;
-  --accent-glow: rgba(229, 9, 20, 0.42);
+  --glass-border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #e50936;
+  --accent-deep: #b3062a;
+  --accent-glow: rgba(229, 9, 54, 0.24);
   --emerald: #10b981;
   --pink: #ec4899;
   --amber: #f59e0b;
-  --radius-lg: 22px;
-  --radius-md: 16px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
 }
 
 *,
@@ -59,41 +59,10 @@ a {
   overflow-x: hidden;
 }
 
-/* Ambient Backdrop */
-.ambient-glow {
-  position: fixed;
-  pointer-events: none;
-  z-index: 0;
-  border-radius: 50%;
-  filter: blur(110px);
-}
-
-.ambient-glow--top {
-  width: 580px;
-  height: 580px;
-  top: -220px;
-  right: -120px;
-  background: radial-gradient(circle, rgba(229, 9, 20, 0.24), transparent 70%);
-}
-
-.ambient-glow--side {
-  width: 520px;
-  height: 520px;
-  bottom: -180px;
-  left: -160px;
-  background: radial-gradient(circle, rgba(220, 38, 38, 0.14), transparent 70%);
-}
-
+/* Quiet screening-room backdrop (decorative blobs and grids disabled) */
+.ambient-glow,
 .ambient-grid {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 80%);
+  display: none;
 }
 
 .container {

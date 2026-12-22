@@ -28,19 +28,19 @@ A lightweight, native Android OTT streaming and offline media app crafted with a
 | :--- | :--- |
 | **App Name** | CineDheu |
 | **Platform** | Android 8.0+ (Mobile, Android TV, Google TV & Fire TV) |
-| **Latest Version** | `v1.0.6` (`versionCode 7`) |
-| **Download Format** | Signed Release APK (`app-release.apk`, ~4.60 MB) |
+| **Latest Version** | `v1.0.7` (`versionCode 8`) |
+| **Download Format** | Signed Release APK (`app-release.apk`, ~4.65 MB) |
 | **Account / Login** | Not required (100% private, zero account tracking) |
 | **AI Assistant** | Built-in **Dheu AI** (Gemma 4) with natural general-purpose chat, typing animations & 19-category app guide |
 | **Updates** | Built-in OTA updater via GitHub Releases (Stable & Beta channels) |
 
 ---
 
-## What's New in v1.0.6
-- **Android TV Hero Slider Fix:** Pauses auto-slide on D-pad focus, resumes after 2.5s, and smooths LEFT/RIGHT poster navigation
-- **Zero-Recomposition TV Focus:** Hardware-layer focus scaling for lag-free D-pad movement
-- **Faster Poster & Card Loading:** Shared Coil cache keys and zero-allocation card shapes
-- **Snappier Screen Transitions:** Crisp `180ms` navigation animations on Mobile & Android TV
+## What's New in v1.0.7
+- **Online & Local Subtitles:** Search and download subtitles via SubDL & OpenSubtitles using your own API keys (with exact TMDb movie/episode matching), load local `.srt`/`.vtt` files, adjust timing sync (`±0.5s`), customize vertical position, and auto-load saved subtitles offline & online
+- **Configurable Download Queue & Parallel Episode Downloads:** Set max concurrent downloads (`1` to `4`, default sequential `1`) with `Queued`/`Cancel` notifications, plus multi-select episode **Parallel Download** with automatic quality selection
+- **Splash Screen OTA Check & Voice Search:** Automatic GitHub Releases version check on the Splash Screen and higher-accuracy voice search
+- **Android TV Hero Slider & D-Pad Polish:** Eliminated double-focus and scroll jitter on TV Hero Slider, plus full D-pad focus polish across dialogs, settings, and player sheets
 
 ---
 
@@ -80,10 +80,10 @@ A lightweight, native Android OTT streaming and offline media app crafted with a
 ## Comparison & Benchmark
 
 <p align="center">
-  <img src="public/assets/benchmark-chart.svg" alt="CineDheu v1.0.6 vs MovieLinkBD vs MovieBox Comparison & Benchmark" width="100%" />
+  <img src="public/assets/benchmark-chart.svg" alt="CineDheu v1.0.5 vs MovieLinkBD vs MovieBox Comparison & Benchmark" width="100%" />
 </p>
 
-| Feature | CineDheu v1.0.6 | MovieLinkBD | MovieBox |
+| Feature | CineDheu v1.0.5 | MovieLinkBD | MovieBox |
 | :--- | :--- | :--- | :--- |
 | **Mobile + Android TV & Fire TV Remote** | Yes (Adaptive Rail + D-Pad Zoom) | No | Partial |
 | **Watch by OTT, Views & Verdict** | Yes (OTT Rail + Views + Community Verdict) | Partial | No |
